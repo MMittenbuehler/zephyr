@@ -38,7 +38,7 @@ static int fpga_ice40_load(const struct device *dev, uint32_t *image_ptr, uint32
 	 * as the configuration sequence requires this signal to be inactive
 	 * during the leading and trailing clock phase.
 	 */
-	bus.config.cs.gpio.port = NULL;
+	bus.config.cs = (struct spi_cs_control){0};
 
 	/* crc check */
 	crc = crc32_ieee((uint8_t *)image_ptr, img_size);
